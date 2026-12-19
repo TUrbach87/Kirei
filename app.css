@@ -189,3 +189,4 @@ body{overscroll-behavior:none;-webkit-text-size-adjust:100%}button{touch-action:
 /* Beim Umbauen: Streifen links und rechts zum Scrollen. Nur was man gerade ziehen kann, hält den Finger fest. */
 .pw.ed2{position:relative;padding:0 36px;margin:0 -8px;touch-action:pan-y}.pw.ed2::before,.pw.ed2::after{content:"";position:absolute;top:0;bottom:0;width:26px;border-radius:13px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='110' viewBox='0 0 26 110' fill='none' stroke='%23655a78' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 38v34M7 44l6-7 6 7M7 66l6 7 6-7'/%3E%3C/svg%3E") 50% 0/26px 110px repeat-y,var(--soft)}.pw.ed2::before{left:0}.pw.ed2::after{right:0}
 #plan.ed,#plan.ed:not([data-em=raum]) .room{touch-action:pan-y}
+.rm{display:block;font-size:14px;font-weight:800;line-height:1.35;color:var(--acctx)}
