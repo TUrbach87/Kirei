@@ -5,7 +5,7 @@
 'use strict';
 window.Sync = (() => {
   const LISTS = ['rooms', 'tasks', 'log', 'shop', 'swap', 'furn', 'love', 'w', 'red'], MAPS = ['walls', 'mons', 'cat'], ONE = ['goal', 'bon', 'vac', 'catn', 'gb', 'dz'];
-  const PSHARED = ['name', 'a', 'photo', 'base', 'best', 'mail'], PRIV = ['me', 'mr', 'ml', 'pw', 'mood', 'tone', 'nq', 'th', 'mg', 'steps'];
+  const PSHARED = ['name', 'a', 'photo', 'base', 'best', 'mail'], PRIV = ['me', 'mr', 'ml', 'pw', 'mood', 'tone', 'nq', 'th', 'mg', 'steps', 'plan'];
   const K_APP = 'kirei.app', K_PRIV = 'kirei.privat';
   const privat0 = () => ({ me: [], mr: [], ml: {}, pw: 0, mood: {}, tone: 'lieb', nq: { on: 1, from: '22:30', to: '07:00' }, th: 'himmel', mg: 1, steps: 1 });
 
