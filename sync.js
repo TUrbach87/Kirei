@@ -31,8 +31,8 @@ window.Sync = (() => {
     for (const f of ['due', 'at']) if (f in x) x[f] = date(x[f]);
     for (const f of ['icon', 'rep', 'k', 'art']) if (f in x) x[f] = word(x[f]);
     if (l === 'rooms') x.op = (Array.isArray(x.op) ? x.op : []).map(o => ({ id: num(o.id), t: word(o.t), s: word(o.s), p: num(o.p), w: num(o.w), o: num(o.o) }));
-    if (l === 'tasks') { if ('rs' in x) x.rs = (Array.isArray(x.rs) ? x.rs : []).filter(i => typeof i === 'number' && isFinite(i)); if ('bis' in x) x.bis = /^\d{4}-\d\d-\d\d$/.test(x.bis) ? x.bis : ''; x.res = x.res === 0 || x.res === 1 ? x.res : null; x.pts = x.pts == null ? null : num(x.pts); x.prop = x.prop ? { by: x.prop.by ? 1 : 0, val: num(x.prop.val) } : null; x.n = Math.max(1, num(x.n)); x.wd = Array.isArray(x.wd) ? x.wd.filter(d => d >= 0 && d < 7) : []; }
-    if (l === 'log') { if ('ro' in x) x.ro = String(x.ro || '').slice(0, 120); x.pts = x.pts == null ? null : num(x.pts); x.st = x.st == null ? null : Math.min(5, num(x.st)); }
+    if (l === 'tasks') { if ('rs' in x) x.rs = (Array.isArray(x.rs) ? x.rs : []).filter(i => typeof i === 'number' && isFinite(i)); if ('bis' in x) x.bis = /^\d{4}-\d\d-\d\d$/.test(x.bis) ? x.bis : ''; x.res = [0, 1, 2].includes(x.res) ? x.res : null; x.pts = x.pts == null ? null : num(x.pts); x.prop = x.prop ? { by: x.prop.by ? 1 : 0, val: num(x.prop.val) } : null; x.n = Math.max(1, num(x.n)); x.wd = Array.isArray(x.wd) ? x.wd.filter(d => d >= 0 && d < 7) : []; }
+    if (l === 'log') { if (x.by !== 1) x.by = 0; if ('tg' in x) x.tg = x.tg ? 1 : 0; if ('b' in x) x.b = num(x.b); if ('ro' in x) x.ro = String(x.ro || '').slice(0, 120); x.pts = x.pts == null ? null : num(x.pts); x.st = x.st == null ? null : Math.min(5, num(x.st)); }
     return x;
   }
   function unflat(m, me, priv) {

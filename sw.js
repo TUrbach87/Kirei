@@ -1,6 +1,6 @@
 // Service Worker: macht Kirei installierbar und offline nutzbar.
 // Bei jedem Update: CACHE-Nummer erhöhen und in index.html die ?v=-Nummern anpassen.
-const CACHE = 'kirei-v7', FONTS = 'kirei-schrift-v1';
+const CACHE = 'kirei-v8', FONTS = 'kirei-schrift-v1';
 const FILES = ['./', './index.html', './app.css', './premium.css', './app.js', './sync.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())));
