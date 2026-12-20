@@ -5,7 +5,7 @@
 'use strict';
 window.Sync = (() => {
   const LISTS = ['rooms', 'tasks', 'log', 'shop', 'swap', 'furn', 'love', 'w', 'red'], MAPS = ['walls', 'mons', 'cat'], ONE = ['goal', 'bon', 'vac', 'catn', 'gb', 'dz'];
-  const PSHARED = ['name', 'a', 'photo', 'base', 'best', 'mail'], PRIV = ['me', 'mr', 'ml', 'pw', 'mood', 'tone', 'nq', 'th', 'mg', 'steps', 'plan'];
+  const PSHARED = ['name', 'a', 'photo', 'base', 'best', 'mail'], PRIV = ['me', 'mr', 'ml', 'pw', 'mood', 'tone', 'nq', 'th', 'mg', 'look', 'steps', 'plan'];
   const K_APP = 'kirei.app', K_PRIV = 'kirei.privat';
   const privat0 = () => ({ me: [], mr: [], ml: {}, pw: 0, mood: {}, tone: 'lieb', nq: { on: 1, from: '22:30', to: '07:00' }, th: 'himmel', mg: 1, steps: 1 });
 
@@ -32,7 +32,7 @@ window.Sync = (() => {
     for (const f of ['icon', 'rep', 'k', 'art']) if (f in x) x[f] = word(x[f]);
     if (l === 'rooms') x.op = (Array.isArray(x.op) ? x.op : []).map(o => ({ id: num(o.id), t: word(o.t), s: word(o.s), p: num(o.p), w: num(o.w), o: num(o.o) }));
     if (l === 'tasks') { if ('rs' in x) x.rs = (Array.isArray(x.rs) ? x.rs : []).filter(i => typeof i === 'number' && isFinite(i)); if ('bis' in x) x.bis = /^\d{4}-\d\d-\d\d$/.test(x.bis) ? x.bis : ''; x.res = [0, 1, 2].includes(x.res) ? x.res : null; x.pts = x.pts == null ? null : num(x.pts); x.prop = x.prop ? { by: x.prop.by ? 1 : 0, val: num(x.prop.val) } : null; x.n = Math.max(1, num(x.n)); x.wd = Array.isArray(x.wd) ? x.wd.filter(d => d >= 0 && d < 7) : []; }
-    if (l === 'log') { if (x.by !== 1) x.by = 0; if ('tg' in x) x.tg = x.tg ? 1 : 0; if ('b' in x) x.b = num(x.b); if ('ro' in x) x.ro = String(x.ro || '').slice(0, 120); x.pts = x.pts == null ? null : num(x.pts); x.st = x.st == null ? null : Math.min(5, num(x.st)); }
+    if (l === 'log') { if (x.by !== 1) x.by = 0; if ('tg' in x) x.tg = x.tg ? 1 : 0; if ('b' in x) x.b = num(x.b); if ('ro' in x) x.ro = String(x.ro || '').slice(0, 120); x.pts = x.pts == null ? null : num(x.pts); x.st = x.st == null ? null : Math.min(11, Math.max(0, num(x.st))); }
     return x;
   }
   function unflat(m, me, priv) {
@@ -47,7 +47,7 @@ window.Sync = (() => {
       else if (MAPS.includes(a)) S[a][b] = a === 'mons' ? num(v) : String(v);
       else if (a === 'lv') S.lv.push([+b, String(v)]);
       else if (a === 'vacs') S.vacs.push({ from: date(v.from), to: date(v.to) });
-      else if (a === 'cats' && b < 2) { const c = {}; for (const f of ['m', 'c1', 'c2', 'ec', 'ac', 'ea', 'ta']) c[f] = word(v[f]); c.name = String(v.name || '').slice(0, 14); S.cats[b] = c; }
+      else if (a === 'cats' && b < 2) { const c = {}; for (const f of ['m', 'c1', 'c2', 'ec', 'ac', 'ea', 'ta']) c[f] = word(v[f]); c.name = String(v.name || '').slice(0, 14); for (const f of ['fo', 'c3']) if (f in v) c[f] = word(v[f]); S.cats[b] = c; }
       else if (a === 'p') { const [n, f] = b.split('/'), p = S.p[n]; if (!p || !PSHARED.includes(f)) continue;
         if (f === 'a') { p.a = {}; for (const q in v) p.a[word(q)] = word(v[q]); }
         else if (f === 'photo') p.photo = /^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(v) ? v : '';
