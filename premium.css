@@ -174,3 +174,6 @@
 [data-matt="1"]{--scrim:linear-gradient(#070a1ab8,#070a1a85 60%,#070a1aa6)!important}.mots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.mots button{display:grid;gap:5px;align-content:start;padding:0 0 6px;border-radius:var(--br,8px);overflow:hidden;background:var(--card);color:var(--ink);font:600 13px/1.2 var(--bf);text-align:center}.mots i{display:block;aspect-ratio:1.16;background:#0002 50% 50%/cover no-repeat}.mots [aria-pressed=true]{box-shadow:0 0 0 3px var(--acc)}.bv{width:100%;max-width:260px;aspect-ratio:390/358;margin:14px auto 10px;border-radius:var(--br,8px);background:#0002 50% 50%/cover no-repeat}
 .wheel text{font:800 34px var(--hf)}
 :is([data-mg="13"],[data-mg="14"]) .cat.z{filter:drop-shadow(0 0 .8px #fff) drop-shadow(0 0 .8px #fff)}[data-mg="12"] .cat.z{filter:drop-shadow(0 0 .7px #fff) drop-shadow(0 0 .7px #fff)}
+
+/* Fehlt ein Bild ohne Internet, bleibt der Kopf trotzdem lesbar */
+:root[data-bild=dunkel] #view .sky{background-color:#2b3242}:root[data-bild=hell] #view .sky{background-color:#dfe7ea}

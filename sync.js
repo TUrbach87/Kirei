@@ -71,7 +71,7 @@ window.Sync = (() => {
   const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { status.msg = 'Der Speicher auf diesem Gerät ist voll.'; return false; } };
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const privOf = S => { const o = {}; for (const f of PRIV) o[f] = S.p[S.me][f]; return o; };
-  const load = () => { st = read(K_APP); return st && st.last && Object.keys(st.last).length ? unflat(st.last, st.me, read(K_PRIV)) : null; };
+  const load = () => { st = read(K_APP); if (st?.at) status.at = st.at; return st && st.last && Object.keys(st.last).length ? unflat(st.last, st.me, read(K_PRIV)) : null; };
   const fresh = (me, cfg) => { st = { last: {}, dirty: {}, rev: 0, me, cfg: cfg || null }; };
 
   function changed(S) {
@@ -124,10 +124,11 @@ window.Sync = (() => {
         if (hits.length) { const prev = app.state(), m = { ...st.last }; for (const c of hits) if (c.v === null) delete m[c.k]; else m[c.k] = c.v; st.last = m; const next = unflat(m, st.me, prev ? privOf(prev) : read(K_PRIV)); st.last = flat(next); app.remote(next, prev); }
         st.rev = j.rev;
       }
-      write(K_APP, st); fails = 0; Object.assign(status, { state: 'ok', at: Date.now(), msg: '' });
+      st.at = Date.now(); write(K_APP, st); fails = 0; Object.assign(status, { state: 'ok', at: st.at, msg: '', off: false });
       app.synced(); return true;
     } catch (e) {
-      fails++; Object.assign(status, { state: 'fehler', msg: e.fatal || navigator.onLine !== false && e.name !== 'TypeError' && e.name !== 'AbortError' ? e.message : 'Gerade keine Verbindung. Wird automatisch nachgeholt.' });
+      const off = !e.fatal && (navigator.onLine === false || e.name === 'TypeError' || e.name === 'AbortError');
+      fails++; Object.assign(status, { state: 'fehler', off, msg: off ? 'Kein Internet. Alles ist gespeichert und wird später abgeglichen.' : e.message });
       return false;
     } finally {
       busyNet = false; app.status();
@@ -165,7 +166,8 @@ window.Sync = (() => {
   function init(a) {
     app = a;
     document.addEventListener('visibilitychange', () => { if (st?.cfg) document.hidden ? Object.keys(st.dirty).length && run() : run(); });
-    addEventListener('online', () => soon(300));
+    addEventListener('online', () => { fails = 0; soon(300); });
+    addEventListener('offline', () => { if (st?.cfg) { Object.assign(status, { state: 'fehler', off: true, msg: 'Kein Internet. Alles ist gespeichert und wird später abgeglichen.' }); app.status(); } });
     soon(200);
   }
   return { init, load, changed, undo, run, join, connect, link, parseLink, wipe, backup, restore, status, privat0, flat, unflat, get cfg() { return st?.cfg; }, get open() { return Object.keys(st?.dirty || {}).length; } };
